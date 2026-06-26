@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>JESUS P158 · P147 Evidence Rescue Exporter</title>
+<style>
+:root{--bg:#05070b;--card:#101722;--line:#253044;--text:#eef5ff;--muted:#8ea0ba;--good:#4be39a;--warn:#f5c24b;--bad:#ff6b73;--blue:#7fb0ff;--gold:#d7b26a;}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(120% 70% at 50% -10%,rgba(127,176,255,.10),transparent 58%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 24px);max-width:680px;margin-inline:auto} 
+h1{font-size:19px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px;font-weight:900} .sub{font-size:12px;color:var(--muted);line-height:1.45;margin-bottom:12px}.card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border-radius:16px;padding:13px;margin:10px 0}.title{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:900;margin-bottom:7px}.big{font-size:24px;font-weight:900;letter-spacing:.04em}.ok{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:10px;background:rgba(0,0,0,.14)}.metric i{display:block;font-style:normal;text-transform:uppercase;letter-spacing:.12em;font-size:9px;color:var(--muted)}.metric b{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;margin-top:4px}.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{border:1px solid var(--line);background:rgba(255,255,255,.045);color:var(--text);border-radius:13px;padding:12px 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800}.btn:active{background:rgba(255,255,255,.12)}.btn.good{color:var(--good);border-color:rgba(75,227,154,.4)}.btn.warn{color:var(--warn);border-color:rgba(245,194,75,.45)}.btn.bad{color:var(--bad);border-color:rgba(255,107,115,.45)}textarea{width:100%;min-height:260px;border:1px solid var(--line);background:#07101a;color:var(--text);border-radius:13px;padding:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;line-height:1.4;resize:vertical}.log{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;line-height:1.55;color:var(--muted);max-height:180px;overflow:auto}.pill{display:inline-block;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 8px;font-size:10px;margin:3px 3px 0 0;color:var(--muted)}.chunk{border-top:1px solid rgba(255,255,255,.09);padding-top:9px;margin-top:9px}.chunk button{margin-top:6px;width:100%}@media(max-width:440px){.grid,.btns{grid-template-columns:1fr} h1{font-size:16px}.big{font-size:20px}}
+</style>
+</head>
+<body>
+<h1>JESUS P158</h1>
+<div class="sub">P147 iOS evidence rescue exporter. This page does not run a trading engine and does not change JESUS logic. It only reads browser-local P147 evidence keys and gives copy/share/download fallbacks.</div>
+
+<div class="card">
+  <div class="title">Rescue status</div>
+  <div class="big" id="status">Checking local evidence…</div>
+  <div id="statusSub" class="sub">Do not clear browser data. Do not press Clear Log in P147.</div>
+  <div id="pills"></div>
+</div>
+
+<div class="card">
+  <div class="title">Recovered evidence summary</div>
+  <div class="grid">
+    <div class="metric"><i>Session</i><b id="sessionId">—</b></div>
+    <div class="metric"><i>Runtime</i><b id="runtime">—</b></div>
+    <div class="metric"><i>Candles</i><b id="candles">—</b></div>
+    <div class="metric"><i>Events</i><b id="events">—</b></div>
+    <div class="metric"><i>Manual observations</i><b id="manuals">—</b></div>
+    <div class="metric"><i>True-Light snapshots</i><b id="trueLight">—</b></div>
+    <div class="metric"><i>Heartbeats</i><b id="heartbeats">—</b></div>
+    <div class="metric"><i>Bundle size</i><b id="size">—</b></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="title">Export rescue actions</div>
+  <div class="btns">
+    <button class="btn good" id="copyBtn">Copy JSON</button>
+    <button class="btn good" id="shareBtn">Share JSON File</button>
+    <button class="btn warn" id="downloadJsonBtn">Download JSON</button>
+    <button class="btn warn" id="downloadTxtBtn">Download TXT</button>
+    <button class="btn" id="selectBtn">Select Text</button>
+    <button class="btn bad" id="refreshBtn">Rebuild From Storage</button>
+  </div>
+  <div class="sub" style="margin-top:9px">Best iPhone fallback: tap <b>Copy JSON</b>. If it copies successfully, paste it into Notes / email / WhatsApp to yourself, then upload it here. If the JSON is too large, use the chunk copier below.</div>
+</div>
+
+<div class="card">
+  <div class="title">Evidence JSON text</div>
+  <textarea id="jsonBox" spellcheck="false"></textarea>
+</div>
+
+<div class="card">
+  <div class="title">Chunk copier</div>
+  <div class="sub">Use this if iOS refuses one large copy. Copy chunk 1, paste into Notes; then chunk 2, etc. I can reconstruct if you upload/paste all chunks.</div>
+  <div id="chunks"></div>
+</div>
+
+<div class="card">
+  <div class="title">Rescue log</div>
+  <div class="log" id="log"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const KEYS={candles:'JESUS_P23_CANDLE_MEMORY_V1',events:'JESUS_P23_EVIDENCE_LOG_V1',session:'JESUS_P23_SESSION_META_V1',settings:'JESUS_P23_SETTINGS_V1'};
+let bundle=null, json='';
+const $=id=>document.getElementById(id);
+function log(s,cls){const t=new Date().toLocaleTimeString('en-GB',{hour12:false}); $('log').innerHTML='<div class="'+(cls||'')+'">['+t+'] '+esc(s)+'</div>'+$('log').innerHTML;}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function read(k,fallback){try{const x=localStorage.getItem(k); return x?JSON.parse(x):fallback;}catch(e){log('Read failed for '+k+': '+e.message,'bad'); return fallback;}}
+function storageOK(){try{localStorage.setItem('_P158_PROBE','1');localStorage.removeItem('_P158_PROBE');return true;}catch(e){return false;}}
+function fmtBytes(n){if(n<1024)return n+' B'; if(n<1048576)return (n/1024).toFixed(1)+' KB'; return (n/1048576).toFixed(2)+' MB';}
+function runtime(s){if(!s||!s.createdAt)return '—'; const end=s.lastSeenAt||Date.now(); const min=Math.max(0,Math.round((end-s.createdAt)/60000)); return Math.floor(min/60)+'h '+(min%60)+'m';}
+function countType(events,type){return (events||[]).filter(e=>e&&e.type===type).length;}
+function build(){
+  const ok=storageOK();
+  const candles=read(KEYS.candles,[]), events=read(KEYS.events,[]), session=read(KEYS.session,null), settings=read(KEYS.settings,{symbol:'1000PEPEUSDT',point:0.0000001});
+  bundle={schema:'JESUS_PHASE147_EVIDENCE_BUNDLE_V4_TRUE_LIGHT_LOGGED_P158_RESCUED',rescuedAt:new Date().toISOString(),rescueTool:'JESUS_PHASE158_P147_IOS_EVIDENCE_RESCUE_EXPORTER',session:session||{sessionId:'NO_SESSION_FOUND',createdAt:null,lastSeenAt:null,exports:0},settings:settings,candles:Array.isArray(candles)?candles:[],events:Array.isArray(events)?events:[],extra:{rescueReason:'P147 browser download failed on iOS/Chrome',storageAvailable:ok},nonMonetarySeal:true,forbiddenMoneyFields:['Amount','Fee','Realized PNL','notional','quote value','money','P&L']};
+  json=JSON.stringify(bundle,null,2);
+  $('jsonBox').value=json;
+  $('sessionId').textContent=bundle.session.sessionId||'—';
+  $('runtime').textContent=runtime(bundle.session);
+  $('candles').textContent=bundle.candles.length;
+  $('events').textContent=bundle.events.length;
+  $('manuals').textContent=countType(bundle.events,'MANUAL_OBSERVATION');
+  $('trueLight').textContent=countType(bundle.events,'TRUE_LIGHT_SNAPSHOT');
+  $('heartbeats').textContent=countType(bundle.events,'HEARTBEAT');
+  $('size').textContent=fmtBytes(new Blob([json]).size);
+  const hasData=bundle.candles.length||bundle.events.length;
+  $('status').textContent= hasData ? 'Evidence found in browser storage' : 'No P147 evidence found in this browser origin';
+  $('status').className=hasData?'big ok':'big bad';
+  $('statusSub').innerHTML=hasData?'Copy/share this recovered bundle now. This should preserve the run even if normal download failed.':'Open this rescue file from the same browser/location as P147. If P147 is still open, do not close it yet.';
+  $('pills').innerHTML='<span class="pill">Storage '+(ok?'OK':'BLOCKED')+'</span><span class="pill">Candles '+bundle.candles.length+'</span><span class="pill">Events '+bundle.events.length+'</span><span class="pill">Schema P158 rescued</span>';
+  renderChunks();
+  log('Bundle rebuilt: '+bundle.candles.length+' candles, '+bundle.events.length+' events, '+fmtBytes(new Blob([json]).size), hasData?'ok':'bad');
+}
+function filename(ext){return 'jesus_phase147_RESCUED_evidence_bundle_'+(bundle&&bundle.session&&bundle.session.sessionId?bundle.session.sessionId:'NO_SESSION')+'.'+ext;}
+function blobDownload(ext,mime){try{const blob=new Blob([json],{type:mime}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename(ext); document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000); log('Download attempted: '+filename(ext),'ok');}catch(e){log('Download failed: '+e.message,'bad');}}
+async function copyText(txt,label){try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(txt);}else{const box=$('jsonBox'); box.focus(); box.select(); document.execCommand('copy');} log('Copied '+label+' to clipboard','ok'); alert('Copied '+label+'. Paste it somewhere safe now.'); return true;}catch(e){log('Copy failed: '+e.message,'bad'); alert('Copy failed. Use Select Text, then Copy manually.'); return false;}}
+async function shareFile(){try{const file=new File([json],filename('json'),{type:'application/json'}); if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'P147 rescued evidence'}); log('Share sheet opened with JSON file','ok');}else if(navigator.share){await navigator.share({title:'P147 rescued evidence',text:json.slice(0,500000)}); log('Share sheet opened with text fallback','ok');}else{throw new Error('Web Share API unavailable');}}catch(e){log('Share failed/cancelled: '+e.message,'warn');}}
+function renderChunks(){const box=$('chunks'); box.innerHTML=''; const chunkSize=600000; const total=Math.max(1,Math.ceil(json.length/chunkSize)); for(let i=0;i<total;i++){const start=i*chunkSize,end=Math.min(json.length,start+chunkSize); const div=document.createElement('div'); div.className='chunk'; div.innerHTML='<div class="sub"><b>Chunk '+(i+1)+'/'+total+'</b> · chars '+start+'–'+end+'</div>'; const btn=document.createElement('button'); btn.className='btn'; btn.textContent='Copy chunk '+(i+1)+'/'+total; btn.onclick=()=>copyText(json.slice(start,end),'chunk '+(i+1)+'/'+total); div.appendChild(btn); box.appendChild(div);} }
+$('copyBtn').onclick=()=>copyText(json,'full evidence JSON');
+$('downloadJsonBtn').onclick=()=>blobDownload('json','application/json');
+$('downloadTxtBtn').onclick=()=>blobDownload('txt','text/plain');
+$('shareBtn').onclick=shareFile;
+$('selectBtn').onclick=()=>{const b=$('jsonBox'); b.focus(); b.select(); log('Text selected. Use iOS Copy now.','warn');};
+$('refreshBtn').onclick=build;
+build();
+})();
+</script>
+</body>
+</html>
